@@ -1,31 +1,159 @@
 {
-  "editor.fontSize": 16,
-  "editor.fontFamily": "JetBrains Mono, monospace",
-  "editor.fontLigatures": true,
-  "editor.lineHeight": 1.5,
-  "editor.formatOnSave": true,
-  "files.trimTrailingWhitespace": true,
-  "files.insertFinalNewline": true,
-  "files.autoSave": "afterDelay",
-  "files.autoSaveDelay": 1000,
-  "terminal.integrated.fontSize": 14,
-  "window.zoomLevel": 2,
-  "workbench.colorTheme": "Catppuccin Macchiato",
-  "workbench.iconTheme": "vscode-icons",
-  "editor.minimap.enabled": false,
-  "breadcrumbs.enabled": false,
-  "security.allowedUNCHosts": [
-    "wsl.localhost"
-  ],
-  "security.workspace.trust.untrustedFiles": "newWindow",
-  "git.autofetch": true,
-  "[python]": {
+    // editor settings
+    "editor.fontSize": 16,
+    "editor.fontFamily": "JetBrains Mono, monospace",
+    "editor.fontLigatures": true,
+    "editor.lineHeight": 1.5,
     "editor.formatOnSave": true,
-    "editor.defaultFormatter": "charliermarsh.ruff",
-    "editor.codeActionsOnSave": {
-      "source.organizeImports": "explicit"
-    }
-  },
-  "python.analysis.autoImportCompletions": true,
-  "python.analysis.typeCheckingMode": "basic"
+    "editor.rulers": [
+        140
+    ],
+    "editor.insertSpaces": true,
+    "editor.minimap.enabled": false,
+    "editor.wordWrap": "wordWrapColumn",
+    "editor.wordWrapColumn": 140,
+    "editor.detectIndentation": false,
+    // files settings
+    "files.trimTrailingWhitespace": true,
+    "files.insertFinalNewline": true,
+    "files.autoSave": "afterDelay",
+    "files.autoSaveDelay": 1000,
+    "files.associations": {
+        "Jenkinsfile": "groovy"
+    },
+    // terminal settings
+    "terminal.integrated.fontSize": 14,
+    // window settings
+    "window.zoomLevel": 2,
+    // explorer settings
+    "explorer.confirmDelete": false,
+    "explorer.confirmDragAndDrop": false,
+    // workbench & workspace settings
+    "workbench.colorTheme": "GitHub Light Default",
+    "workbench.iconTheme": "vscode-icons",
+    "workbench.colorCustomizations": {
+        // Inline Suggestion
+        "editorGhostText.background": "#ff79c588",
+        "editorGhostText.border": "#ff79c6",
+        // Title Bar
+        "titleBar.activeBackground": "#1a9e1a",
+        "titleBar.activeForeground": "#ffffff",
+        "titleBar.inactiveBackground": "#cdf2d9",
+        "titleBar.border": "#0d6e0d",
+        // Activity Bar
+        "activityBar.background": "#c406a8",
+        "activityBar.foreground": "#eaff00",
+        "activityBar.activeBorder": "#eaff00",
+        "activityBar.activeBackground": "#9b0480",
+        "activityBar.inactiveForeground": "#f0aaee",
+        // Sidebar
+        "sideBar.background": "#ffffff",
+        "sideBar.foreground": "#1a1a1a",
+        "sideBar.border": "#bbbbbb",
+        "sideBarSectionHeader.background": "#da0909",
+        "sideBarSectionHeader.foreground": "#ffffff",
+        "sideBarSectionHeader.border": "#b30000",
+        // Tabs
+        "tab.activeBackground": "#ffffff",
+        "tab.activeForeground": "#000000",
+        "tab.activeBorderTop": "#eaff00",
+        "tab.activeModifiedBorder": "#05baf1",
+        "tab.activeBorder": "#ffffff",
+        "tab.inactiveBackground": "#a8eff7",
+        "tab.inactiveForeground": "#1a1a1a",
+        "tab.hoverBackground": "#eaff02",
+        "tab.border": "#bbbbbb",
+        // Panel
+        "panel.background": "#ffffff",
+        "panel.border": "#bbbbbb",
+        "panelTitle.activeBorder": "#006db6",
+        "panelTitle.activeForeground": "#006db6",
+        "panelTitle.inactiveForeground": "#666666",
+        // Status Bar
+        "statusBar.background": "#006db6",
+        "statusBar.foreground": "#ffffff",
+        "statusBar.border": "#004d99",
+        "statusBar.noFolderBackground": "#006db6",
+        "statusBar.debuggingBackground": "#b616da",
+        "statusBarItem.remoteBackground": "#eaff00",
+        "statusBarItem.remoteForeground": "#1a1a1a"
+    },
+    "workbench.editorLargeFileConfirmation": 50,
+    "breadcrumbs.enabled": false,
+    "diffEditor.ignoreTrimWhitespace": false,
+    // git & github settings
+    "git.enableSmartCommit": true,
+    "git.confirmSync": false,
+    "git.autofetch": true,
+    "github.copilot.nextEditSuggestions.enabled": true,
+    // security & WSL
+    "security.allowedUNCHosts": [
+        "wsl.localhost"
+    ],
+    "security.workspace.trust.untrustedFiles": "newWindow",
+    // language specific settings
+    // -- python settings
+    "[python]": {
+        "editor.formatOnSave": true,
+        "editor.defaultFormatter": "charliermarsh.ruff",
+        "editor.codeActionsOnSave": {
+            "source.organizeImports": "explicit"
+        }
+    },
+    "python.analysis.autoImportCompletions": true,
+    "python.analysis.typeCheckingMode": "basic",
+    // -- typescript/javascript settings
+    "[javascript]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "js/ts.updateImportsOnFileMove.enabled": "always",
+    "mochaExplorer.files": "test/**/*.ts",
+    "mocha.files.glob": "test/**/*.ts",
+    // -- json settings
+    "[jsonc]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "json.schemaDownload.trustedDomains": {
+        "https://schemastore.azurewebsites.net/": true,
+        "https://raw.githubusercontent.com/": true,
+        "https://www.schemastore.org/": true,
+        "https://json.schemastore.org/": true,
+        "https://json-schema.org/": true,
+        "https://biomejs.dev": true
+    },
+    // -- yaml settings
+    "[yaml]": {
+        "editor.defaultFormatter": "redhat.vscode-yaml"
+    },
+    // extension settings
+    "rest-client.environmentVariables": {
+        "$shared": {
+            "baseURL": "http://localhost:8084/api"
+        }
+    },
+    "markdown-preview-enhanced.previewTheme": "none.css",
+    "gitlens.ai.model": "vscode",
+    "gitlens.ai.vscode.model": "copilot:gpt-4.1",
+    "vsicons.dontShowNewVersionMessage": true,
+    "todo-tree.ripgrep.ripgrep": "/home/linuxbrew/.linuxbrew/bin/rg", // installed via homebrew
+    "todo-tree.highlights.customHighlight": {
+        "TODO": {
+            "foreground": "yellow",
+            "background": "purple",
+            "icon": "checklist",
+            "iconColour": "purple",
+            "type": "text-and-comment"
+        },
+        "FIXME": {
+            "foreground": "yellow",
+            "background": "red",
+            "icon": "alert-fill",
+            "iconColour": "red",
+            "type": "text-and-comment"
+        }
+    },
+    // other settings
+    "github-enterprise.uri": "https://github.tools.sap/",
+    "liveshare.launcherClient": "visualStudioCode",
+    "remote.autoForwardPortsSource": "hybrid"
 }

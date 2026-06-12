@@ -17,11 +17,18 @@ bash_welcome(){
 
     local uptime_info="UPTIME: $(uptime -p)"
     local msg="Welcome - your last access was $last_access | $uptime_info"
+
+    # Weather (Potsdam, Germany)
+    local weather
+    weather=$(curl -s --max-time 3 "wttr.in/Potsdam?format=3" 2>/dev/null)
+    [[ -z "$weather" ]] && weather="Weather: unavailable"
+
     local charmap="!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\]^_\`abcdefghijklmnopqrstuvwxyz{|}~ \t\n"
 
     local color_on="\033[1;33m"      # Yellow for welcome
     local color_pipe="\033[0;30m"    # Black for pipe
     local color_uptime="\033[1;36m"  # Bold cyan for uptime
+    local color_weather="\033[1;35m" # Bold magenta for weather
     local color_off="\033[0m"
 
     # Find where uptime_info starts in msg
@@ -56,4 +63,5 @@ bash_welcome(){
         done
     done
     printf "$color_off\n"
+    printf "${color_weather}%s${color_off}\n" "$weather"
 }

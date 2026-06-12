@@ -1,23 +1,20 @@
 {
   "recommendations": [
-    "catppuccin.catppuccin-vsc",
-
     "vscode-icons-team.vscode-icons",
-
+    "GitHub.github-vscode-theme",
     "ms-vscode-remote.remote-wsl",
     "ms-vscode-remote.remote-containers",
-
     "ms-python.python",
     "ms-python.vscode-pylance",
     "ms-python.debugpy",
     "ms-python.vscode-python-envs",
-
     "charliermarsh.ruff",
-
     "eamodio.gitlens",
-
     "usernamehw.errorlens",
-
-    "tamasfe.even-better-toml"
+    "tamasfe.even-better-toml",
+    "foam.foam-vscode",
+    "yzhang.markdown-all-in-one",
+    "Gruntfuggly.todo-tree",
+    "ms-vscode.wordcount"
   ]
 }
