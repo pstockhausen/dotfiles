@@ -1,0 +1,30 @@
+# WSL2 configuration
+# Place this file at C:\Users\<username>\.wslconfig
+# Apply changes with: wsl --shutdown
+
+[wsl2]
+
+# limits VM memory (leaves ~12GB for Windows)
+memory=20GB
+
+# Current i7-1365U has 2P+8E cores (10 cores, 12 threads)
+processors=8
+
+# swap configuration
+swap=8GB
+swapfile=C:\\wsl\\swapfile
+
+# enable nested virtualization (for Docker, VMs inside WSL)
+nestedVirtualization=true
+
+# keep GUI app support enabled
+guiApplications=true
+
+# use a DNS server directly
+dnsTunneling=true
+
+# firewall integration (set to false if network performance issues exist)
+firewall=true
+
+# sparse VHD to reclaim disk space automatically
+sparseVhd=true

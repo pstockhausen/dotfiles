@@ -150,6 +150,20 @@
             "icon": "alert-fill",
             "iconColour": "red",
             "type": "text-and-comment"
+        },
+        "[ ]": {
+            "foreground": "#1a1a1a",
+            "background": "#f5a623",
+            "icon": "issue-opened",
+            "iconColour": "#f5a623",
+            "type": "text-and-comment"
+        },
+        "[x]": {
+            "foreground": "#ffffff",
+            "background": "#1a9e1a",
+            "icon": "issue-closed",
+            "iconColour": "#1a9e1a",
+            "type": "text-and-comment"
         }
     },
     // other settings
