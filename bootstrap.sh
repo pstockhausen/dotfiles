@@ -2,41 +2,61 @@
 
 set -euo pipefail
 
-# copy dotfiles
 DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-copy_dotfiles() {
-    local src="$1"
-    local dest="$2"
 
-    if [ -d "$src" ]; then
-        mkdir -p "$dest"
-        # Use find to get all files (including hidden), excluding . and ..
-        local files=()
-        while IFS= read -r -d '' f; do
-            files+=("$f")
-        done < <(find "$src" -mindepth 1 -maxdepth 1 -print0)
-        if [ ${#files[@]} -gt 0 ]; then
-            cp -r "${files[@]}" "$dest/"
-        else
-            echo "No files to copy from $src."
-        fi
-    else
-        echo "Source directory $src does not exist."
+# link_files SOURCE_DIR DEST_DIR
+# For each file in SOURCE_DIR, create a symlink in DEST_DIR.
+# - If a correct symlink already exists: skip.
+# - If a stale symlink exists: replace it.
+# - If a real file exists: back it up as <file>.bak, then symlink.
+link_files() {
+    local src_dir="$1"
+    local dest_dir="$2"
+
+    if [ ! -d "$src_dir" ]; then
+        echo "Skipping $src_dir (does not exist)"
+        return
     fi
+
+    mkdir -p "$dest_dir"
+
+    while IFS= read -r -d '' src_file; do
+        local filename
+        filename="$(basename "$src_file")"
+        local dest_file="$dest_dir/$filename"
+        local rel_src
+        rel_src="$(realpath --relative-to="$(dirname "$dest_file")" "$src_file")"
+
+        if [ -L "$dest_file" ]; then
+            local current_target
+            current_target="$(readlink "$dest_file")"
+            if [ "$current_target" = "$rel_src" ] || [ "$current_target" = "$src_file" ]; then
+                echo "  OK (already linked): $dest_file"
+                continue
+            else
+                echo "  Replacing stale symlink: $dest_file -> $src_file"
+                ln -sf "$src_file" "$dest_file"
+            fi
+        elif [ -e "$dest_file" ]; then
+            echo "  Backing up existing file: $dest_file -> ${dest_file}.bak"
+            mv "$dest_file" "${dest_file}.bak"
+            ln -sf "$src_file" "$dest_file"
+            echo "  Linked: $dest_file -> $src_file"
+        else
+            ln -sf "$src_file" "$dest_file"
+            echo "  Linked: $dest_file -> $src_file"
+        fi
+    done < <(find "$src_dir" -mindepth 1 -maxdepth 1 -print0)
 }
 
-# Copy dotfiles to home directory
-copy_dotfiles "$DOTFILES_DIR/.bash.d" "$HOME/.bash.d"
+echo "==> Linking dotfiles from $DOTFILES_DIR"
 
-copy_dotfiles "$DOTFILES_DIR/.vscode" "$HOME/.vscode-server/data/Machine"
+link_files "$DOTFILES_DIR/.bash.d"      "$HOME/.bash.d"
+link_files "$DOTFILES_DIR/.vscode"      "$HOME/.vscode-server/data/Machine"
+link_files "$DOTFILES_DIR/bash"         "$HOME"
+link_files "$DOTFILES_DIR/git"          "$HOME"
+link_files "$DOTFILES_DIR/gpg"          "$HOME/.gnupg"
+link_files "$DOTFILES_DIR/run-commands" "$HOME"
 
-copy_dotfiles "$DOTFILES_DIR/bash" "$HOME/"
-
-copy_dotfiles "$DOTFILES_DIR/git" "$HOME/"
-
-copy_dotfiles "$DOTFILES_DIR/gpg" "$HOME/.gnupg"
-
-copy_dotfiles "$DOTFILES_DIR/run-commands" "$HOME/"
-
-# copy whole directories
-copy_dotfiles "$DOTFILES_DIR/common" "$HOME/common"
+echo ""
+echo "==> Done. Re-run at any time (existing correct symlinks are skipped)."

@@ -20,7 +20,8 @@ export bash_tools
 . "$bash_tools/.bash.d/welcome.sh"
 
 # enable color support for ls
-if [ "$TERM" != "dumb" ]; then
+if [ "$TERM" != "dumb" ] && \
+   ! is_mac; then
     eval "$(dircolors -b)"
 fi
 
@@ -37,7 +38,7 @@ export BASH_SILENCE_DEPRECATION_WARNING=1
 [ -x /usr/bin/lesspipe ] && eval "$(SHELL=/bin/sh lesspipe)"
 
 # shellcheck disable=SC1090,SC1091
-[ -f "$HOME/.aliases" ] && source "$HOME/.aliases"
+[ -f "$HOME/.bash_aliases" ] && source "$HOME/.bash_aliases"
 
 # ============================================================================ #
 # History settings
@@ -147,8 +148,8 @@ export PATH="$HOME/.yarn/bin:$HOME/.config/yarn/global/node_modules/.bin:$PATH"
 export PATH="$HOME/.local/bin:$PATH"
 export PATH="$HOME/bin:$PATH"
 export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:$PATH"
-# VSCODE
 export PATH="$PATH:/mnt/c/Users/stock/AppData/Local/Programs/Microsoft VS Code/bin"
+export PATH=$PATH:/snap/bin
 
 # Alias definitions
 if [ -f ~/.bash_aliases ]; then
@@ -187,11 +188,11 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
 # PNPM
-export PNPM_HOME="~/.local/share/pnpm"
+export PNPM_HOME="$HOME/.local/share/pnpm"
 case ":$PATH:" in
   *":$PNPM_HOME:"*) ;;
   *) export PATH="$PNPM_HOME:$PATH" ;;
 esac
 
-# Brew
+# brew
 eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv bash)"

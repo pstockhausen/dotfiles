@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(npm run lint)",
+      "Bash(npm run format)",
+      "Bash(npm run check-types)",
+      "Bash(npm run build)",
+      "Bash(npm test *)",
+      "Bash(node --experimental-vm-modules node_modules/jest/bin/jest.js*)",
+      "Bash(npx jest*)",
+      "Bash(npx tsx*)",
+      "Bash(npx tsc*)",
+      "Bash(node *)",
+      "Bash(git *)",
+      "Bash(gh pr *)",
+      "Bash(gh api *)",
+      "Bash(awk *)",
+      "Bash(sort*)",
+      "Bash(npx lint-staged*)",
+      "Bash(ls*)",
+      "Bash(cat*)",
+      "Bash(wc*)",
+      "Bash(find*)",
+      "Bash(grep*)",
+      "Edit(docs/**/*.md)",
+      "Read(/tmp/**)"
+    ],
+    "deny": ["Bash(git merge*)", "Bash(git push*)"],
+    "ask": [
+      "Bash(rm *)",
+      "Bash(rmdir *)",
+      "Bash(shred *)",
+      "Bash(unlink *)",
+      "Bash(dd *)",
+      "Bash(mkfs *)",
+      "Bash(fdisk *)",
+      "Bash(chmod *)",
+      "Bash(chown *)",
+      "Bash(npm i *)",
+      "Bash(npm install *)",
+      "Bash(docker *)",
+      "Bash(kubectl *)"
+    ]
+  },
+  "enabledPlugins": {
+    "claude-md-management@claude-plugins-official": true,
+    "remember@claude-plugins-official": true,
+    "skill-creator@claude-plugins-official": true,
+    "superpowers@claude-plugins-official": true,
+    "claude-code-setup@claude-plugins-official": true,
+    "code-simplifier@claude-plugins-official": true,
+    "code-review@claude-plugins-official": true
+  },
+  "plansDirectory": "./.claude/plans"
+}
