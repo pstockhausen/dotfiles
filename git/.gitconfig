@@ -10,10 +10,11 @@
     excludesfile = ~/.gitignore
     # stops unicode chars coming out as \xxx and double quoted filenames in git status (used in .bash.d/git.sh git_rm_untracked function)
     quotePath = false
+	pager = delta
     #whitespace = trailing-space,space-before-tab
 
 [pull]
-    rebase = false
+    rebase = true
 
 [push]
 #   default = current
@@ -79,3 +80,9 @@
 
 [credential]
     helper = store
+[interactive]
+	diffFilter = delta --color-only
+[delta]
+	navigate = true
+	side-by-side = true
+	line-numbers = true

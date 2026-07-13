@@ -28,3 +28,6 @@ firewall=true
 
 # sparse VHD to reclaim disk space automatically
 sparseVhd=true
+
+# ensure Windows host reaches WSL
+networkingMode=mirrored

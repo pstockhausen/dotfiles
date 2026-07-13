@@ -59,4 +59,22 @@ link_files "$DOTFILES_DIR/gpg"          "$HOME/.gnupg"
 link_files "$DOTFILES_DIR/run-commands" "$HOME"
 
 echo ""
-echo "==> Done. Re-run at any time (existing correct symlinks are skipped)."
+echo "==> Installing fonts"
+if [ -d "$DOTFILES_DIR/fonts" ]; then
+    mkdir -p "$HOME/.fonts"
+    while IFS= read -r -d '' font; do
+        local_font="$HOME/.fonts/$(basename "$font")"
+        if [ -e "$local_font" ]; then
+            echo "  OK (already installed): $(basename "$font")"
+        else
+            cp "$font" "$HOME/.fonts/"
+            echo "  Installed: $(basename "$font")"
+        fi
+    done < <(find "$DOTFILES_DIR/fonts" \( -name "*.ttf" -o -name "*.otf" \) -print0 | sort -z)
+    fc-cache -f "$HOME/.fonts" && echo "  Font cache updated"
+else
+    echo "  No fonts/ directory found, skipping"
+fi
+
+echo ""
+echo "==> Done. Re-run at any time. Existing correct symlinks are skipped."
