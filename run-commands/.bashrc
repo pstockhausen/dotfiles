@@ -114,7 +114,9 @@ xterm*|rxvt*)
     ;;
 esac
 # Otherwise set a title for the terminal window
-PROMPT_COMMAND='echo -en "\033]0;${PWD/#$HOME/~}\a"'
+COLORS=("🔴" "🟠" "🟡" "🟢" "🔵" "🟣" "🟤" "🟥" "🟧" "🟨" "🟩" "🟦" "🟪" )
+TAB_COLOR=${COLORS[$RANDOM % ${#COLORS[@]}]}
+PROMPT_COMMAND='echo -ne "\033]0;'"$TAB_COLOR"' ${PWD/#$HOME/\~}\007"'
 
 # enable color support of ls and also add handy aliases
 if [ -x /usr/bin/dircolors ]; then
@@ -147,9 +149,10 @@ fi
 # ============================================================================ #
 
 export GOPATH="$HOME/go"
-export GOROOT="${GOROOT:-/usr/local/go}"
+#export GOROOT="${GOROOT:-/usr/local/go}"
+#export PATH="$GOPATH/bin:$GOROOT/bin"
+export PATH="$GOPATH/bin:$GOROOT/bin:$PATH"
 
-export PATH="$GOPATH/bin:$GOROOT/bin"
 export PATH="${KREW_ROOT:-$HOME/.krew}/bin:$PATH"
 export PATH="$HOME/.temporalio/bin:$PATH"
 export PATH="$HOME/bin/btp:$PATH"

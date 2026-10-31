@@ -9,3 +9,7 @@ clear
 if [ "$SHLVL" = 1 ]; then
     [ -x /usr/bin/clear_console ] && /usr/bin/clear_console -q
 fi
+
+if type _session_log_logout &>/dev/null; then
+    _session_log_logout
+fi

@@ -14,7 +14,7 @@
     #whitespace = trailing-space,space-before-tab
 
 [pull]
-    rebase = true
+    rebase = false
 
 [push]
 #   default = current

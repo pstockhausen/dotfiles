@@ -13,5 +13,6 @@ coverage/
 *.swo
 
 # claude
+.claude/plans
 .claude/settings.local.json
 docs/superpowers

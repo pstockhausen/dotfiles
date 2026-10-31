@@ -10,7 +10,19 @@
   "editor.minimap.enabled": false,
   "editor.wordWrap": "wordWrapColumn",
   "editor.wordWrapColumn": 140,
+  "editor.tabSize": 2,
   "editor.detectIndentation": false,
+  "editor.cursorBlinking": "smooth",
+  "editor.cursorSmoothCaretAnimation": "on",
+  "editor.smoothScrolling": true,
+  "editor.stickyScroll.enabled": true,
+  "editor.bracketPairColorization.enabled": true,
+  "editor.guides.bracketPairs": "active",
+  // search
+  "search.exclude": {
+    "**/.git": true,
+    "**/__pycache__": true
+  },
   // files settings
   "files.trimTrailingWhitespace": true,
   "files.insertFinalNewline": true,
@@ -21,11 +33,14 @@
   },
   // terminal settings
   "terminal.integrated.fontSize": 14,
+  "terminal.integrated.scrollback": 10000,
+  "terminal.integrated.defaultProfile.linux": "bash",
   // window settings
   "window.zoomLevel": 2,
   // explorer settings
   "explorer.confirmDelete": false,
   "explorer.confirmDragAndDrop": false,
+  "explorer.compactFolders": false,
   // workbench & workspace settings
   "workbench.colorTheme": "GitHub Light Default",
   "workbench.iconTheme": "vscode-icons",
@@ -49,8 +64,8 @@
     "sideBar.foreground": "#1a1a1a",
     "sideBar.border": "#bbbbbb",
     "sideBarSectionHeader.background": "#e52521",
-    "sideBarSectionHeader.foreground": "#ffffff",
-    "sideBarSectionHeader.border": "#b01c19",
+    "sideBarSectionHeader.foreground": "#aa07eb",
+    "sideBarSectionHeader.border": "#068c96",
     // Tabs
     "tab.activeBackground": "#ffffff",
     "tab.activeForeground": "#000000",
@@ -73,19 +88,13 @@
     "statusBar.border": "#5a1a9a",
     "statusBar.noFolderBackground": "#7b2fbe",
     "statusBar.debuggingBackground": "#e52521",
-    "statusBarItem.remoteBackground": "#fbd000",
-    "statusBarItem.remoteForeground": "#1a1a1a"
+    "statusBarItem.remoteBackground": "#ff00d0",
+    "statusBarItem.remoteForeground": "#ffffff"
   },
   "editor.tokenColorCustomizations": {
     "textMateRules": [
       {
-        "scope": [
-          "keyword",
-          "keyword.control",
-          "keyword.operator",
-          "storage.type",
-          "storage.modifier"
-        ],
+        "scope": ["keyword", "keyword.control", "keyword.operator", "storage.type", "storage.modifier"],
         "settings": { "foreground": "#e52521" }
       },
       {
@@ -93,11 +102,7 @@
         "settings": { "foreground": "#a0522d" }
       },
       {
-        "scope": [
-          "constant.numeric",
-          "constant.language",
-          "constant.character"
-        ],
+        "scope": ["constant.numeric", "constant.language", "constant.character"],
         "settings": { "foreground": "#b8960a" }
       },
       {
@@ -105,20 +110,11 @@
         "settings": { "foreground": "#7a9fd4", "fontStyle": "italic" }
       },
       {
-        "scope": [
-          "entity.name.function",
-          "support.function",
-          "meta.function-call"
-        ],
+        "scope": ["entity.name.function", "support.function", "meta.function-call"],
         "settings": { "foreground": "#1a3a8f" }
       },
       {
-        "scope": [
-          "entity.name.type",
-          "entity.name.class",
-          "support.class",
-          "entity.name.tag"
-        ],
+        "scope": ["entity.name.type", "entity.name.class", "support.class", "entity.name.tag"],
         "settings": { "foreground": "#7b2fbe" }
       }
     ]
@@ -131,6 +127,7 @@
   "git.confirmSync": false,
   "git.autofetch": true,
   "github.copilot.nextEditSuggestions.enabled": true,
+  "git.decorations.enabled": true,
   // security & WSL
   "security.allowedUNCHosts": ["wsl.localhost"],
   "security.workspace.trust.untrustedFiles": "newWindow",
@@ -149,11 +146,17 @@
   "[javascript]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
+  "[typescript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
   "js/ts.updateImportsOnFileMove.enabled": "always",
   "mochaExplorer.files": "test/**/*.ts",
   "mocha.files.glob": "test/**/*.ts",
   // -- json settings
   "[jsonc]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[json]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
   "json.schemaDownload.trustedDomains": {
@@ -166,7 +169,7 @@
   },
   // -- yaml settings
   "[yaml]": {
-    "editor.defaultFormatter": "redhat.vscode-yaml"
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
   // extension settings
   "rest-client.environmentVariables": {
@@ -175,8 +178,6 @@
     }
   },
   "markdown-preview-enhanced.previewTheme": "none.css",
-  "gitlens.ai.model": "vscode",
-  "gitlens.ai.vscode.model": "copilot:gpt-4.1",
   "vsicons.dontShowNewVersionMessage": true,
   "todo-tree.ripgrep.ripgrep": "/home/linuxbrew/.linuxbrew/bin/rg", // installed via homebrew
   "todo-tree.highlights.customHighlight": {
@@ -209,6 +210,13 @@
       "type": "text-and-comment"
     }
   },
+  // oderwat.indent-rainbow
+  "indentRainbow.indicatorStyle": "light",
+  "indentRainbow.lightIndicatorStyleLineWidth": 4,
+  "indentRainbow.errorColor": "rgba(235, 65, 26, 1)",
+  "indentRainbow.tabmixColor": "rgba(128,32,96,0.6)",
+  "indentRainbow.ignoreLinePatterns": ["/[ \t]* [*]/g", "/[ \t]+[/]{2}/g"],
+  "indentRainbow.colors": ["rgba(255, 211, 0, 0.75)", "rgba(21, 246, 21, 0.84)", "rgba(255, 127, 255, 0.82)", "rgba(79,236,236,0.82)"],
   // other settings
   "liveshare.launcherClient": "visualStudioCode",
   "remote.autoForwardPortsSource": "hybrid"

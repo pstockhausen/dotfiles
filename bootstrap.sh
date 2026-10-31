@@ -57,6 +57,7 @@ link_files "$DOTFILES_DIR/bash"         "$HOME"
 link_files "$DOTFILES_DIR/git"          "$HOME"
 link_files "$DOTFILES_DIR/gpg"          "$HOME/.gnupg"
 link_files "$DOTFILES_DIR/run-commands" "$HOME"
+link_files "$DOTFILES_DIR/claude"       "$HOME/.claude"
 
 echo ""
 echo "==> Installing fonts"
@@ -74,6 +75,23 @@ if [ -d "$DOTFILES_DIR/fonts" ]; then
     fc-cache -f "$HOME/.fonts" && echo "  Font cache updated"
 else
     echo "  No fonts/ directory found, skipping"
+fi
+
+echo ""
+echo "==> Installing tools"
+
+# NVM
+NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
+if [ -s "$NVM_DIR/nvm.sh" ]; then
+    echo "  OK (already installed): nvm $(. "$NVM_DIR/nvm.sh" && nvm --version)"
+else
+    echo "  Installing nvm..."
+    NVM_INSTALL_URL="https://raw.githubusercontent.com/nvm-sh/nvm/HEAD/install.sh"
+    if curl -fsSL --max-time 30 "$NVM_INSTALL_URL" | bash; then
+        echo "  Installed: nvm"
+    else
+        echo "  FAILED: nvm install (check network or https://github.com/nvm-sh/nvm)"
+    fi
 fi
 
 echo ""
