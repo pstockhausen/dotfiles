@@ -40,7 +40,6 @@
   // explorer settings
   "explorer.confirmDelete": false,
   "explorer.confirmDragAndDrop": false,
-  "explorer.compactFolders": false,
   // workbench & workspace settings
   "workbench.colorTheme": "GitHub Light Default",
   "workbench.iconTheme": "vscode-icons",
@@ -169,7 +168,7 @@
   },
   // -- yaml settings
   "[yaml]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
+    "editor.defaultFormatter": "redhat.vscode-yaml"
   },
   // extension settings
   "rest-client.environmentVariables": {

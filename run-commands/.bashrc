@@ -162,6 +162,8 @@ export PATH="$HOME/bin:$PATH"
 export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:$PATH"
 export PATH="$PATH:/mnt/c/Users/stock/AppData/Local/Programs/Microsoft VS Code/bin"
 export PATH=$PATH:/snap/bin
+export PATH=$PATH:/usr/local/go/bin
+export PATH=/usr/local/go/bin:$PATH
 
 # Alias definitions
 if [ -f ~/.bash_aliases ]; then
@@ -208,3 +210,4 @@ esac
 
 # brew
 eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv bash)"
+
